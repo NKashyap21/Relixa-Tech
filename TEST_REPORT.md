@@ -30,3 +30,7 @@ Test environment on 30 November 2026: local Node server serving the production-f
 | Field INP, real-device assistive technology and production SEO | Confirm after authorised launch | No production field dataset or commercial domain in use | Pending |
 
 No pre-existing lint, typecheck, test scripts or TypeScript configuration existed. Local automated coverage does not establish full WCAG conformance or site-wide performance scores. Verify live provider integrations, deployment protection and final-domain indexing before commercial launch.
+
+## Hosted preview
+
+Vercel reported a successful Preview deployment for review commit e9aba6b on the existing relixa project. The branch preview responded with HTTP 302 and Vercel Authentication. Hosted application-level smoke tests require a signed-in reviewer or deployment-protection access. Explicit production indexing and the preview override were also checked in separate renderer processes without publishing a production build. [Branch preview](https://relixa-git-relixa-staging-review-nkashyap21s-projects.vercel.app/) · [Vercel deployment](https://vercel.com/nkashyap21s-projects/relixa/GeVEvHXCFFGy8V1tfAgQRH9rLWVP)

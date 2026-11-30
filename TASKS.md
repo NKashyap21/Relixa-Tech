@@ -9,3 +9,5 @@
 - [ ] Connect environment-specific database, sending domain, inbox, retry scheduler and analytics property.
 - [ ] Implement and accept private document storage and scanning before enabling RFQ attachments.
 - [ ] Obtain actual facility photographs for identified gaps and approve legal copy, assumptions and launch domain.
+- [x] Push review branch and verify Vercel reports successful Preview deployment on the existing project.
+- [ ] Authenticated hosted acceptance. The review URL is protected by Vercel Authentication.
