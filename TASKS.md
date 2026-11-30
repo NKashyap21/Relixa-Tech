@@ -1,0 +1,11 @@
+# Task tracker
+- [x] Audit repository, deployment configuration, public copy and working tree.
+- [x] Phase 1 corporate pages, navigation, photo register and route checks.
+- [x] Phase 2 calculators, fictional dashboard, lead handling and integration checks.
+- [x] Phase 3 SEO, browser checks, screenshots and handover.
+- [ ] Relixa acceptance on existing Vercel staging project.
+- [x] Isolated PostgreSQL schema, idempotency, rate limits and outbox checks.
+- [x] Browser regression suite, licensed photo credits, accessibility sampling and Lighthouse mobile audit.
+- [ ] Connect environment-specific database, sending domain, inbox, retry scheduler and analytics property.
+- [ ] Implement and accept private document storage and scanning before enabling RFQ attachments.
+- [ ] Obtain actual facility photographs for identified gaps and approve legal copy, assumptions and launch domain.
