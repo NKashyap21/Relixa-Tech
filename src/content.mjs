@@ -186,11 +186,9 @@ export const tools = [
   path: "/smart-tools/" + slug + "/",
 }));
 export const models = [
-  "Cost-plus",
   "Fixed monthly cost",
   "Cost per unit",
   "Cost per order",
-  "Productivity-linked pricing",
   "Customised commercial models",
 ];
 export const process = [

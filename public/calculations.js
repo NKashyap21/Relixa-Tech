@@ -54,8 +54,8 @@ export const fields = {
   "warehouse-space": [
     integer("quantity", "Inventory quantity (units)", 10000, 0),
     integer("perPallet", "Units per pallet", 50),
-    amount("length", "Pallet length (m)", 1.2, 0.001),
-    amount("width", "Pallet width (m)", 1, 0.001),
+    amount("lengthFt", "Pallet length (ft)", 3.94, 0.001),
+    amount("widthFt", "Pallet width (ft)", 3.28, 0.001),
     select("storage", "Storage type", [
       "Selective racking",
       "Floor stacking",
@@ -63,11 +63,27 @@ export const fields = {
     ]),
     integer("levels", "Effective stacking levels", 3),
     percent("util", "Storage area utilisation (%)", 55, 0.01),
-    amount("extra", "Additional operational area (m²)", 100),
+    amount("extraSqFt", "Additional operational area (sq. ft.)", 1076.39),
   ],
 };
 export function defaults(kind) {
   return Object.fromEntries(fields[kind].map((f) => [f.key, f.value]));
+}
+// Older enquiry drafts stored these three measurements in metric units.
+export function restoreInputs(kind, inputs) {
+  if (kind !== "warehouse-space" || !inputs || "lengthFt" in inputs)
+    return inputs;
+  const metresPerFoot = 0.3048;
+  const convert = (value, divisor) =>
+    ["number", "string"].includes(typeof value) && String(value).trim()
+      ? Number(value) / divisor
+      : NaN;
+  return {
+    ...inputs,
+    lengthFt: convert(inputs.length, metresPerFoot),
+    widthFt: convert(inputs.width, metresPerFoot),
+    extraSqFt: convert(inputs.extra, metresPerFoot ** 2),
+  };
 }
 export function calculate(kind, input) {
   if (!Object.hasOwn(fields, kind)) throw Error("Unknown calculator.");
@@ -129,11 +145,11 @@ export function calculate(kind, input) {
   }
   const pallets = Math.ceil(x.quantity / x.perPallet),
     ground = Math.ceil(pallets / x.levels),
-    area = ground * x.length * x.width;
+    area = ground * x.lengthFt * x.widthFt;
   return {
     "Required pallet positions": pallets,
     "Ground pallet positions": ground,
-    "Storage footprint (m²)": area,
-    "Indicative warehouse area (m²)": area / (x.util / 100) + x.extra,
+    "Storage footprint (sq. ft.)": area,
+    "Indicative warehouse area (sq. ft.)": area / (x.util / 100) + x.extraSqFt,
   };
 }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate, defaults } from "../public/calculations.js";
+import { calculate, defaults, restoreInputs } from "../public/calculations.js";
 const calc = (kind, over = {}) =>
   Object.values(calculate(kind, { ...defaults(kind), ...over }));
 test("all-shift manpower counted once; rent, markup and annualisation", () => {
@@ -21,8 +21,8 @@ test("staffing, equal distribution, attendance-adjusted capacity", () => {
 });
 test("ceil pallet positions before footprint and operational area", () => {
   assert.deepEqual(
-    calc("warehouse-space", { quantity: 101, util: 50 }),
-    [3, 1, 1.2, 102.4],
+    calc("warehouse-space", { quantity: 101, util: 50, lengthFt: 4, widthFt: 3, extraSqFt: 100 }),
+    [3, 1, 12, 124],
   );
   assert.equal(calc("warehouse-space", { quantity: 0 })[0], 0);
 });
@@ -38,4 +38,11 @@ test("invalid percentages, denominators, empty input and fractional headcounts",
     ["warehouse-space", { util: 101 }],
   ])
     assert.throws(() => calc(k, v));
+});
+
+test("restore metre-based enquiry dimensions as feet and square feet", () => {
+  const inputs = restoreInputs("warehouse-space", {length: 1.2192, width: 0.9144, extra: 9.290304});
+  assert.equal(inputs.lengthFt, 4);
+  assert.equal(inputs.widthFt, 3);
+  assert.ok(Math.abs(inputs.extraSqFt - 100) < 1e-10);
 });

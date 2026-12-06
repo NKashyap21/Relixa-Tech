@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { calculate, fields } from "../public/calculations.js";
+import { calculate, fields, restoreInputs } from "../public/calculations.js";
 import { services } from "../src/content.mjs";
 export const configured = () =>
   [
@@ -98,7 +98,8 @@ export function validate(body) {
     if (typeof body.campaign?.[key] === "string")
       data.campaign[key] = body.campaign[key].slice(0, 100);
   if (body.calculator) {
-    const { kind, inputs } = body.calculator;
+    const { kind } = body.calculator;
+    const inputs = restoreInputs(kind, body.calculator.inputs);
     const results = calculate(kind, inputs);
     data.calculator = {
       kind,

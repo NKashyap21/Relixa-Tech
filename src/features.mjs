@@ -13,7 +13,7 @@ function field(f) {
 const hints = [
   "Enter the total employees across all shifts once. Location and shift count are for reference. Rent affects the estimate when rental cost is included.",
   "Throughput is distributed equally across shifts. Expected capacity allows for absenteeism.",
-  "Storage type describes your setup. Change the stacking levels to see how they affect floor space. Enter all dimensions in metres and area in square metres. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
+  "Storage type describes your setup. Change the stacking levels to see how they affect floor space. Enter pallet dimensions in feet and operational area in square feet. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
 ];
 const leadFields = [
   ["name", "Full name", "text", "name", 100],

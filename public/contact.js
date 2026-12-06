@@ -1,5 +1,5 @@
 import { track } from "./site.js";
-import { fields, calculate } from "./calculations.js";
+import { fields, calculate, restoreInputs } from "./calculations.js";
 const form = document.querySelector("#enquiry"),
   message = document.querySelector("#feedback"),
   button = form.querySelector("button"),
@@ -25,7 +25,7 @@ function saved(key, fallback) {
 let calc = null;
 if (kind && Object.hasOwn(fields, kind)) {
   try {
-    const inputs = JSON.parse(saved("calc:" + kind, "null"));
+    const inputs = restoreInputs(kind, JSON.parse(saved("calc:" + kind, "null")));
     calculate(kind, inputs);
     calc = { kind, inputs };
     const label = document.createElement("label"),
