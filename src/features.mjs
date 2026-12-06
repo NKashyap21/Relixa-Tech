@@ -11,9 +11,9 @@ function field(f) {
   return `<label>${f.label}<input required type="${f.type}" name="${f.key}" value="${f.value}" ${f.type === "number" ? `min="${f.min}" max="${f.max}" step="${f.step}"` : 'maxlength="120"'} title="${f.label}"></label>`;
 }
 const hints = [
-  "Enter the total employees across all shifts once. The shift count is for reference.",
+  "Enter the total employees across all shifts once. Location and shift count are for reference. Rent affects the estimate when rental cost is included.",
   "Throughput is distributed equally across shifts. Expected capacity allows for absenteeism.",
-  "Set the effective stacking levels for your selected storage type. Enter all dimensions in metres and area in square metres. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
+  "Storage type describes your setup. Change the stacking levels to see how they affect floor space. Enter all dimensions in metres and area in square metres. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
 ];
 const leadFields = [
   ["name", "Full name", "text", "name", 100],
@@ -28,7 +28,7 @@ const leadFields = [
 ];
 export async function render({ add, intro, section, wa }) {
   for (const [i, t] of tools.entries()) {
-    const body = `<div class="split"><form id="calc" class="box" data-kind="${t.slug}"><h2>Planning assumptions</h2><p>Defaults are illustrative. Adjust them to your operation.</p><div class="fields">${fields[t.slug].map(field).join("")}</div><p class="fine">${hints[i]}</p><button type="reset">Reset assumptions</button></form><section class="panel"><h2>Indicative results</h2><p>Planning estimates only. Commercial quotations require a scope review.</p><div id="results" aria-live="polite"></div><div class="actions">${link("/contact/?service=" + t.service + "&tool=" + t.slug, t.cta, "btn quote transfer")}</div></section></div>`;
+    const body = `<div class="split"><form id="calc" class="box" data-kind="${t.slug}"><h2>Planning assumptions</h2><p>Start with the example values. As you edit them, your <a href="#estimate">estimate</a> updates automatically.</p><div class="fields">${fields[t.slug].map(field).join("")}</div><p class="fine">${hints[i]}</p><button type="reset">Reset assumptions</button></form><section class="panel"><h2 id="estimate" tabindex="-1">Your estimate</h2><p>Planning estimates only. Commercial quotations require a scope review.</p><div id="results" aria-live="polite"></div><div class="actions">${link("/contact/?service=" + t.service + "&tool=" + t.slug, t.cta, "btn quote transfer")}</div></section></div>`;
     await add(
       t.path,
       t.title,

@@ -24,7 +24,7 @@ export const menu = [
   ["Technology", "/technology/"],
   ["Smart Tools", "/smart-tools/", tools],
   ["Insights", "/insights/"],
-  ["About Us", "/about/"],
+  ["About us", "/#about"],
   ["Contact Us", "/contact/"],
 ];
 const logo =

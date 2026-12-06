@@ -20,6 +20,10 @@ const server = http.createServer(async (req, res) => {
     const path = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
+    if (path === "/about" || path === "/about/") {
+      res.writeHead(308, { Location: "/#about" });
+      return res.end();
+    }
     if (
       ["/api/enquiry", "/api/notifications"].includes(path.replace(/\/$/, ""))
     ) {
