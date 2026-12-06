@@ -88,7 +88,6 @@ test("failure responses, idempotent delivery contract and notification protectio
     SUPABASE_SERVICE_ROLE_KEY: "mock",
     RESEND_API_KEY: "mock",
     EMAIL_FROM: "test@example.invalid",
-    SALES_EMAIL: "sales@example.invalid",
     RATE_LIMIT_SECRET: "testing",
   });
   const sent = [];
@@ -108,5 +107,5 @@ test("failure responses, idempotent delivery contract and notification protectio
   const ok = await call();
   assert.equal(ok.code, 201);
   assert.equal(ok.body.reference, "RLX-" + customer.requestId);
-  assert.deepEqual(sent.sort(), [customer.email, "sales@example.invalid"]);
+  assert.deepEqual(sent.sort(), [customer.email, "info@relixa.in"]);
 });

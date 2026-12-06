@@ -185,10 +185,15 @@ try {
       .querySelector("#feedback")
       .textContent.startsWith("Enquiry received."),
   );
-  await page.locator("#notes").fill("Move packaged goods");
-  const download = page.waitForEvent("download");
-  await page.locator("#brief button").click();
-  assert.match((await download).suggestedFilename(), /project-brief/);
+  assert.equal(await page.locator("#brief").count(), 0);
+  await page.goto(base);
+  assert.equal(await page.locator(".hero + section h2").innerText(), "About us");
+  await page.goto(base + "/smart-tools/warehouse-space/");
+  await page.locator("[name=length]").fill("2");
+  assert.match(await page.locator("#results").innerText(), /Storage footprint \(m²\)\s*134/);
+  await page.goto(base + "/smart-tools/manpower-productivity/");
+  await page.locator("[name=volume]").fill("9600");
+  assert.match(await page.locator("#results").innerText(), /Scheduled daily manpower-shifts\s*32/);
   assert.deepEqual(errors, []);
   assert.deepEqual(broken, []);
   console.log(

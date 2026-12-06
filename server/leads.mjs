@@ -7,7 +7,6 @@ export const configured = () =>
     "SUPABASE_SERVICE_ROLE_KEY",
     "RESEND_API_KEY",
     "EMAIL_FROM",
-    "SALES_EMAIL",
     "RATE_LIMIT_SECRET",
   ].every((k) => process.env[k]);
 const validServices = new Set([
@@ -154,7 +153,7 @@ export async function deliver(lead = null) {
         },
         body: JSON.stringify({
           from: process.env.EMAIL_FROM,
-          to: [sales ? process.env.SALES_EMAIL : row.email],
+          to: [sales ? "info@relixa.in" : row.email],
           subject:
             (sales ? "New project enquiry " : "Relixa enquiry received ") + ref,
           text: sales

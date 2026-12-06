@@ -10,8 +10,8 @@ function inputs() {
     fields[kind].map((f) => [
       f.key,
       f.type === "checkbox"
-        ? form.elements[f.key].checked
-        : form.elements[f.key].value,
+        ? form.elements.namedItem(f.key).checked
+        : form.elements.namedItem(f.key).value,
     ]),
   );
 }
@@ -47,13 +47,15 @@ function update() {
 }
 form.onsubmit = (e) => e.preventDefault();
 let tracked = false;
-form.oninput = () => {
+function refreshEstimate() {
   update();
   if (!tracked) {
     track("calculator_usage");
     tracked = true;
   }
-};
+}
+form.addEventListener("input", refreshEstimate);
+form.addEventListener("change", refreshEstimate);
 form.onreset = () => setTimeout(update);
 cta.onclick = (e) => {
   if (!form.reportValidity()) {

@@ -1,6 +1,6 @@
 :root {
-  --navy: #0b202c;
-  --teal: #006e65;
+  --navy: #041d43;
+  --brand-blue: #1e73c0;
   --paper: #f4f6f8;
   --line: #ccd7da;
   color: var(--navy);
@@ -18,7 +18,7 @@ figure {
   margin: 0;
 }
 a {
-  color: var(--teal);
+  color: var(--brand-blue);
   text-underline-offset: 0.2em;
 }
 button,
@@ -68,6 +68,9 @@ p {
 .section {
   padding: clamp(3rem, 6vw, 6rem) 0;
 }
+.about-copy {
+  max-width: 72ch;
+}
 .pale {
   background: var(--paper);
 }
@@ -78,7 +81,7 @@ footer {
 }
 .dark a,
 footer a {
-  color: #acf3e3;
+  color: #bfddfa;
 }
 .skip {
   position: fixed;
@@ -138,7 +141,7 @@ nav details div {
   border: 1px solid var(--line);
   min-width: 230px;
   padding: 0.65rem;
-  box-shadow: 0 10px 25px #0b202c19;
+  box-shadow: 0 10px 25px #041d4319;
 }
 nav details a {
   display: block;
@@ -157,7 +160,7 @@ button.primary {
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  background: var(--teal);
+  background: var(--brand-blue);
   border: 1px solid transparent;
   border-radius: 4px;
   color: white !important;
@@ -204,9 +207,9 @@ button.primary:hover {
   inset: 0;
   background: linear-gradient(
     90deg,
-    #061822ed 8%,
-    #061822ce 41%,
-    #06182226 95%
+    #041d43ed 8%,
+    #041d43ce 41%,
+    #041d4326 95%
   );
   z-index: -1;
 }
@@ -221,7 +224,7 @@ button.primary:hover {
   letter-spacing: 0.13em;
   font-weight: 700;
   font-size: 0.85rem;
-  color: #a6eddd;
+  color: #a7d2fa;
 }
 .hero h1 {
   margin-bottom: 0.3em;
@@ -254,13 +257,13 @@ button.primary:hover {
 }
 .tile:hover h3 {
   text-decoration: underline;
-  color: var(--teal);
+  color: var(--brand-blue);
 }
 .tile p {
   margin: 0;
 }
 .lineitem {
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--brand-blue);
   padding-top: 1.2rem;
 }
 .steps {
@@ -303,8 +306,8 @@ form.box {
 }
 .metric {
   padding: 1rem;
-  background: #f0f6f5;
-  border-top: 2px solid #188374;
+  background: #f0f5fb;
+  border-top: 2px solid var(--brand-blue);
 }
 .metric strong {
   display: block;
@@ -313,8 +316,8 @@ form.box {
 .tag {
   display: inline-block;
   font-weight: 650;
-  color: #075a50;
-  background: #daf4eb;
+  color: #083b76;
+  background: #deedfc;
   padding: 0.25rem 0.7rem;
   margin: 0 0 1rem;
 }
@@ -412,10 +415,10 @@ meter {
 }
 .bars i {
   width: 45%;
-  background: #97b9bb;
+  background: #97b9dc;
 }
 .bars i + i {
-  background: #006e65;
+  background: var(--brand-blue);
 }
 .faq details {
   padding: 1rem 0;
@@ -490,7 +493,7 @@ footer p {
     width: 58px;
   }
   .hero:before {
-    background: linear-gradient(0deg, #061822f7 0%, #061822c9 55%, #06182225);
+    background: linear-gradient(0deg, #041d43f7 0%, #041d43c9 55%, #041d4325);
   }
   .hero .wrap {
     padding: 2rem 0;

@@ -17,7 +17,7 @@ In the existing Relixa Vercel project, use repository root, framework Other, bui
 | SUPABASE_SERVICE_ROLE_KEY | Server-only service role key. Restrict project membership and rotate keys through Vercel |
 | RATE_LIMIT_SECRET | Stable high-entropy server secret for keyed fingerprints, email and address hashes |
 | RESEND_API_KEY | Server-only sending key for the verified sender domain |
-| EMAIL_FROM, SALES_EMAIL | Approved verified sender and Relixa business development recipient |
+| EMAIL_FROM | Verified sender for customer receipts and project notifications to info@relixa.in |
 | CRON_SECRET | Random server secret for the protected notification retry endpoint |
 
 Keep Preview and Production credentials separate. Never add an environment file to Git. The capability endpoint exposes two booleans. It reports the presence of settings. Confirm provider connectivity with a synthetic, consented acceptance submission to controlled test inboxes.
@@ -30,7 +30,7 @@ A successful receipt requires a committed enquiry and both notification jobs. Re
 
 ## Notifications
 
-Verify the sending domain with Resend and use an authorised test recipient during acceptance. The customer receives a reference, and the sales recipient receives a reference for private lookup. Each delivery role has a unique provider idempotency key. Failures leave a pending outbox record. Configure an authenticated scheduler every 15 minutes to GET /api/notifications with Authorization Bearer CRON_SECRET. Vercel Pro supports a cron entry with path /api/notifications and schedule */15 * * * * in vercel.json after the plan and release are approved. Preview requires its own scheduler or authorised manual replay. Monitor unsent rows daily. Records older than 23 hours require manual reconciliation against provider delivery records before resend to avoid duplicate email outside the provider idempotency window.
+Verify the sending domain with Resend and use a mocked email provider during local acceptance tests. The customer receives a reference, and the sales recipient receives a reference for private lookup. Each delivery role has a unique provider idempotency key. Failures leave a pending outbox record. Configure an authenticated scheduler every 15 minutes to GET /api/notifications with Authorization Bearer CRON_SECRET. Vercel Pro supports a cron entry with path /api/notifications and schedule */15 * * * * in vercel.json after the plan and release are approved. Preview requires its own scheduler or authorised manual replay. Monitor unsent rows daily. Records older than 23 hours require manual reconciliation against provider delivery records before resend to avoid duplicate email outside the provider idempotency window.
 
 ## RFQ documents
 

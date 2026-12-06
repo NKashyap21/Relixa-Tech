@@ -13,7 +13,7 @@ function field(f) {
 const hints = [
   "Enter the total employees across all shifts once. The shift count is for reference.",
   "Throughput is distributed equally across shifts. Expected capacity allows for absenteeism.",
-  "Enter all dimensions in metres and area in square metres. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
+  "Set the effective stacking levels for your selected storage type. Enter all dimensions in metres and area in square metres. Confirm fire safety, aisle widths, storage regulations and product characteristics with a qualified professional.",
 ];
 const leadFields = [
   ["name", "Full name", "text", "name", 100],
@@ -45,7 +45,6 @@ export async function render({ add, intro, section, wa }) {
     )
     .join("");
   const form = `<form class="box" id="enquiry"><h2>Project enquiry</h2><p id="availability" role="status"></p><div class="fields">${controls}<label>Service required<select name="service" required><option value="">Choose a service</option>${services.map((s) => '<option value="' + s.slug + '">' + s.title + "</option>").join("")}<option value="solution-design">Solution design</option><option value="technology">Supply chain technology</option></select></label><label class="wide">Project requirements<textarea name="requirements" rows="5" required minlength="10" maxlength="5000"></textarea></label><div class="wide"><label>RFQ or scope of work (optional)<input type="file" disabled accept=".pdf,.docx,.xlsx,.csv" aria-describedby="upload-note"></label><p class="fine" id="upload-note">Private document uploads are awaiting secure storage setup. Request a secure handover in your project requirements.</p></div><label class="hidden-field" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label><div id="context" class="wide"></div><label class="check wide"><input type="checkbox" required name="consent">I agree to the use of my details to respond to this enquiry.</label></div>${link("/privacy/", "Privacy Policy")}<div class="actions"><button class="primary">Submit enquiry</button></div><p id="feedback" role="status" tabindex="-1"></p></form>`;
-  const planner = `<form class="box" id="brief"><h2>Download a project brief</h2><label for="service">Project focus</label><select id="service">${options([...services.map((s) => s.title), "Supply chain technology", "Solution design"])}</select><label for="notes">What needs to move?</label><textarea id="notes" required rows="3"></textarea><button>Download project brief</button><output id="status" aria-live="polite"></output></form>`;
   await add(
     "/contact/",
     "Contact Relixa Logistics",
@@ -58,9 +57,7 @@ export async function render({ add, intro, section, wa }) {
       form +
       "<aside><h2>Speak with Relixa</h2><p>" +
       wa +
-      "</p>" +
-      planner +
-      "</aside></div>",
-    ["contact.js", "scene.js"],
+      "</p></aside></div>",
+    ["contact.js"],
   );
 }

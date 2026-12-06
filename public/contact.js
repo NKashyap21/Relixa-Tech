@@ -48,7 +48,7 @@ async function availability() {
   } catch {
     notice.className = "notice";
     notice.textContent =
-      "Development mode · Online submission is awaiting configuration. You can still download a brief or contact Relixa on WhatsApp.";
+      "Development mode · Online submission is awaiting configuration. You can contact Relixa on WhatsApp.";
   }
 }
 availability();

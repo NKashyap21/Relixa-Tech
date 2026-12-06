@@ -23,8 +23,7 @@ const out = "build",
 await mkdir(out, { recursive: true });
 await cp("public", out, { recursive: true });
 await cp("dist/photos", out + "/photos", { recursive: true });
-for (const file of ["relixa-logo.jpg", "scene.js"])
-  await cp("dist/" + file, out + "/" + file);
+await cp("dist/relixa-logo.jpg", out + "/relixa-logo.jpg");
 async function add(path, title, desc, body, scripts = [], parent) {
   routes.push(path);
   await mkdir(out + path, { recursive: true });
@@ -120,6 +119,8 @@ const tech = [
 ];
 const dash =
   '<div class="panel"><p class="tag">Illustrative Demo Data</p><h3>Control tower overview</h3><div id="dashboard"></div></div>';
+const aboutIntro =
+  "RELIXA Logistics was established with a clear objective of providing reliable, efficient and cost-effective supply chain solutions to businesses across industries.";
 await add(
   "/",
   "Contract Logistics Company in India",
@@ -132,6 +133,14 @@ await add(
     quote() + link("#solutions", "Explore Our Solutions", "btn secondary"),
     "Physical Logistics. Digital Intelligence.",
   ) +
+    section(
+      "About us",
+      '<div class="about-copy"><p>' + aboutIntro +
+        '</p><p>Our team brings experience in contract warehousing, transportation, order fulfilment and workforce management.</p>' +
+        link("/about/", "More about RELIXA Logistics") + "</div>",
+      "",
+      "about",
+    ) +
     section(
       "From the warehouse floor to the control room.",
       "<p>" +
@@ -312,30 +321,28 @@ await add(
 );
 await add(
   "/about/",
-  "About Relixa Logistics",
-  pitch,
-  hero("workforce", "About Relixa Logistics", pitch, "About us", quote()) +
-    section(
-      "Planning the physical operation",
-      '<div class="grid">' +
-        [
-          ["exterior", "Facility access"],
-          ["dock", "Loading and dispatch"],
-          ["reach", "Material handling"],
-        ]
-          .map(
-            ([k, t]) =>
-              '<figure class="tile">' +
-              img(k) +
-              "<figcaption>" +
-              t +
-              "</figcaption></figure>",
-          )
-          .join("") +
-        "</div>",
-    ) +
-    section("How we work", processBlock) +
-    cta,
+  "About RELIXA Logistics",
+  aboutIntro,
+  hero("workforce", "About Us", aboutIntro, "RELIXA Logistics", quote()) +
+    `<div class="section"><div class="wrap about-copy">
+      <p>Led by professionals with extensive experience in contract logistics and supply chain management, we understand the challenges businesses face in managing inventory, distribution, manpower, operational costs and customer expectations.</p>
+      <p>Our services include contract warehousing, transportation, order fulfilment, workforce management and value-added services. We work closely with our customers to understand their business requirements and develop practical solutions that support their operational and growth objectives.</p>
+      <p>At RELIXA, we believe that successful logistics operations are built on the right combination of people, processes and technology. Our focus is on disciplined execution, operational transparency, service quality and continuous improvement.</p>
+      <p>We recognise that every customer has unique requirements. Our approach is to remain flexible, responsive and accountable while delivering solutions that adapt to changing business needs.</p>
+      <p>Our aim is not just to be a logistics service provider, but to become a trusted extension of our customers’ businesses.</p>
+    </div></div>
+    <div class="section pale"><div class="wrap split">
+      <section><h2>Our Vision</h2><p>To be a trusted logistics partner, recognised for reliability, operational excellence and customer commitment.</p></section>
+      <section><h2>Our Mission</h2><p>To simplify supply chain operations through practical solutions, effective use of technology and consistent service delivery, enabling our customers to focus on their core business.</p></section>
+    </div></div>` +
+    section("Our Core Values", list([
+      "<strong>Customer First:</strong> Understand customer requirements and deliver on commitments.",
+      "<strong>Integrity:</strong> Conduct business with honesty, transparency and accountability.",
+      "<strong>Ownership:</strong> Take responsibility for our actions and operational performance.",
+      "<strong>Excellence:</strong> Continuously improve the way we work and deliver services.",
+      "<strong>Innovation:</strong> Adopt technology and better practices to improve business outcomes.",
+    ])) +
+    section("RELIXA Logistics", "<p>Reliable by Design. Intelligent by Nature.</p>", "dark"),
 );
 await add(
   "/insights/",
