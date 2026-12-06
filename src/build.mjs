@@ -69,8 +69,8 @@ const lines = (items) =>
   "</div>";
 const hero = (key, title, desc, eyebrow, actions, sub = "") =>
   `<section class="hero">${img(key, true)}<div class="wrap"><p class="overline">${eyebrow}</p><h1>${title}</h1>${sub ? '<p class="subhead">' + sub + "</p>" : ""}<p>${desc}</p><div class="actions">${actions}</div></div></section>`;
-const intro = (title, desc) =>
-  `<section class="lede"><div class="wrap"><h1>${title}</h1><p>${desc}</p></div></section>`;
+const intro = (title, desc, compact = false) =>
+  `<section class="lede${compact ? " lede-compact" : ""}"><div class="wrap"><h1>${title}</h1><p>${desc}</p></div></section>`;
 const pitch =
   "Connecting physical infrastructure, operational expertise and intelligent technology to build smarter, more efficient and scalable supply chains.";
 const processBlock =
@@ -133,8 +133,30 @@ await add(
     "Physical Logistics. Digital Intelligence.",
   ) +
     section(
-      "About us",
-      "<p>RELIXA Logistics helps businesses across India store, move and fulfil orders. Our teams manage warehousing, transport and staffing, with technology that tracks inventory and dispatches.</p>",
+      "About Us",
+      `<div class="about-details">
+        <div class="about-copy">
+          <p>RELIXA Logistics was established with a clear objective of providing reliable, efficient and cost-effective supply chain solutions to businesses across industries.</p>
+          <p>Led by professionals with extensive experience in contract logistics and supply chain management, we understand the challenges businesses face in managing inventory, distribution, manpower, operational costs and customer expectations.</p>
+      <p>Our services include contract warehousing, transportation, order fulfilment, workforce management and value-added services. We work closely with our customers to understand their business requirements and develop practical solutions that support their operational and growth objectives.</p>
+      <p>At RELIXA, we believe that successful logistics operations are built on the right combination of people, processes and technology. Our focus is on disciplined execution, operational transparency, service quality and continuous improvement.</p>
+      <p>We recognise that every customer has unique requirements. Our approach is to remain flexible, responsive and accountable while delivering solutions that adapt to changing business needs.</p>
+      <p>Our aim is not just to be a logistics service provider, but to become a trusted extension of our customers’ businesses.</p>
+        </div>
+        <div class="about-principles">
+          <h3>Our Vision</h3><p>To be a trusted logistics partner, recognised for reliability, operational excellence and customer commitment.</p>
+          <h3>Our Mission</h3><p>To simplify supply chain operations through practical solutions, effective use of technology and consistent service delivery, enabling our customers to focus on their core business.</p>
+          <h3>Our Core Values</h3>
+          <ul>
+            <li><strong>Customer First:</strong> Understand customer requirements and deliver on commitments.</li>
+            <li><strong>Integrity:</strong> Conduct business with honesty, transparency and accountability.</li>
+            <li><strong>Ownership:</strong> Take responsibility for our actions and operational performance.</li>
+            <li><strong>Excellence:</strong> Continuously improve the way we work and deliver services.</li>
+            <li><strong>Innovation:</strong> Adopt technology and better practices to improve business outcomes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="about-signature"><strong>RELIXA Logistics</strong><p>Reliable by Design. Intelligent by Nature.</p></div>`,
       "about-summary",
       "about",
     ) +
@@ -227,7 +249,7 @@ for (const [name, items, desc] of [
     "/" + name.toLowerCase().replace(" ", "-") + "/",
     name,
     desc,
-    intro(name, desc) + section("Explore " + name.toLowerCase(), cards(items)),
+    intro(name, desc, items === tools) + section("Explore " + name.toLowerCase(), cards(items)),
   );
 }
 for (const s of services) {

@@ -187,7 +187,7 @@ try {
   );
   assert.equal(await page.locator("#brief").count(), 0);
   await page.goto(base);
-  assert.equal(await page.locator(".hero + section h2").innerText(), "About us");
+  assert.equal(await page.locator(".hero + section h2").innerText(), "About Us");
   await page.goto(base + "/smart-tools/warehouse-space/");
   await page.locator("[name=length]").fill("2");
   assert.match(await page.locator("#results").innerText(), /Storage footprint \(m²\)\s*134/);

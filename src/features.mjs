@@ -33,7 +33,7 @@ export async function render({ add, intro, section, wa }) {
       t.path,
       t.title,
       t.desc,
-      intro(t.title, t.desc) + '<div class="section wrap">' + body + "</div>",
+      intro(t.title, t.desc, true) + '<div class="section wrap">' + body + "</div>",
       ["calculator.js"],
       ["Smart Tools", "/smart-tools/"],
     );
