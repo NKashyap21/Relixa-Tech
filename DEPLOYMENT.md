@@ -10,8 +10,8 @@ In the existing Relixa Vercel project, use repository root, framework Other, bui
 
 | Variable | Scope and value |
 | --- | --- |
-| SITE_URL | Public build-time base URL for canonical links and sitemap. Use the commercial HTTPS origin only for release |
-| ENABLE_INDEXING | Keep false in review. True requires Vercel production environment and a commercial HTTPS origin other than the staging alias |
+| SITE_URL | Optional public build-time base URL for canonical links and sitemap. Defaults to https://www.relixa.in, the verified primary domain |
+| ENABLE_INDEXING | Production is indexable by default on the commercial HTTPS origin. Set false to disable indexing. Preview deployments remain noindex |
 | ANALYTICS_ID | Optional GA4 G- measurement ID. Empty disables provider loading. Use a separate staging property for acceptance |
 | SUPABASE_URL | Server-side URL of the environment-specific project |
 | SUPABASE_SERVICE_ROLE_KEY | Server-only service role key. Restrict project membership and rotate keys through Vercel |

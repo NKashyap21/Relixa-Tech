@@ -20,8 +20,8 @@ import {
 } from "./layout.mjs";
 const out = "build",
   routes = [];
+await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-await rm(out + "/about/index.html", { force: true });
 await cp("public", out, { recursive: true });
 await cp("dist/photos", out + "/photos", { recursive: true });
 await cp("dist/relixa-logo.jpg", out + "/relixa-logo.jpg");
@@ -123,14 +123,14 @@ const dash =
 await add(
   "/",
   "Contract Logistics Company in India",
-  "Technology-enabled contract logistics solutions designed to improve operational efficiency, supply chain visibility and business scalability.",
+  "Explore contract warehousing, transportation, e-commerce fulfilment and workforce solutions with Relixa Logistics in India.",
   hero(
     "hero",
-    "Reliable by Design.<br>Intelligent by Nature.",
+    "Contract Logistics Solutions in India",
     "Technology-enabled contract logistics solutions designed to improve operational efficiency, supply chain visibility and business scalability.",
     "Relixa Logistics · Contract logistics in India",
     quote() + link("#solutions", "Explore Our Solutions", "btn secondary"),
-    "Physical Logistics. Digital Intelligence.",
+    "Reliable by Design. Intelligent by Nature.",
   ) +
     section(
       "About Us",
@@ -232,17 +232,17 @@ for (const [name, items, desc] of [
   [
     "Solutions",
     services,
-    "Explore contract logistics services from receiving to the final handover.",
+    "Explore contract warehousing, transportation, fulfilment, workforce management and other logistics services in India.",
   ],
   [
     "Industries",
     industries,
-    "Explore operating requirements and proposed solutions for your sector.",
+    "Explore logistics and warehousing solutions for FMCG, e-commerce, automotive and other industries in India.",
   ],
   [
     "Smart Tools",
     tools,
-    "Test your planning assumptions before requesting a detailed proposal.",
+    "Estimate monthly warehouse costs, floor space and staffing per shift with three free logistics planning calculators.",
   ],
 ]) {
   await add(
@@ -257,7 +257,7 @@ for (const s of services) {
   await add(
     s.path,
     s.title,
-    s.desc,
+    `${s.desc} Explore ${s.title.toLowerCase()} in India, including ${s.scope[0].toLowerCase()}.`,
     hero(
       s.photo,
       s.title,
@@ -294,7 +294,7 @@ for (const i of industries) {
   await add(
     i.path,
     i.title,
-    i.desc,
+    `${i.desc} Explore logistics for ${i.title.toLowerCase()} in India with a focus on ${i.focus.charAt(0).toLowerCase() + i.focus.slice(1)}.`,
     hero(
       i.photo,
       i.title,
