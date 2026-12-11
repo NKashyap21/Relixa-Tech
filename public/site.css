@@ -613,3 +613,77 @@ aside .box {
 .hero > picture {
   display: contents;
 }
+
+/* Corporate layout */
+:root { --ink-muted: #44566e; }
+.wrap, .navwrap { width: min(91%, 1280px); }
+h2 { text-wrap: balance; }
+address { font-style: normal; }
+address a { display: block; margin: .4rem 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.section > .wrap > p { margin-bottom: 2rem; }
+.navwrap nav { font-size: .94rem; gap: clamp(.6rem, 1.3vw, 1.2rem); }
+.home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; min-height: 0; }
+.home-hero:before { content: none; }
+.home-hero > picture { display: block; position: relative; }
+.home-hero img { z-index: auto; object-position: 57% center; }
+.hero-copy { padding: clamp(3.5rem, 6vw, 6rem) clamp(1.7rem, 3.5vw, 4rem) clamp(3.5rem, 6vw, 6rem) max(4.5vw, calc((100vw - 1280px) / 2)); align-self: center; }
+.hero-copy h1 { font-size: clamp(2.8rem, 4.25vw, 4.65rem); line-height: 1.03; letter-spacing: -.052em; margin-bottom: .45em; }
+.hero-copy h2 { font-size: clamp(1.05rem, 1.48vw, 1.45rem); line-height: 1.35; color: #b8dcff; letter-spacing: 0; }
+.hero-copy p { max-width: 55ch; color: #e2eaf3; }
+.hero-copy .actions { margin-top: 2rem; }
+.editorial .wrap { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(1rem,5vw,6rem); }
+.editorial h2 { max-width: 16ch; }
+.editorial p:first-child { font-size: 1.2rem; }
+.text-link { display: inline-block; font-weight: 650; margin-top: .6rem; }
+.tile { padding: 0; background: white; border: 1px solid var(--line); }
+.tile img { margin: 0; aspect-ratio: 16/8; }
+.tile-body { padding: 1.25rem; }
+.tile h3 a { color: var(--navy); text-decoration: none; }
+.tile h3 a:hover { text-decoration: underline; }
+.tile p { color: var(--ink-muted); }
+.tile .benefit { border-top: 1px solid var(--line); padding-top: .7rem; margin: .8rem 0; }
+.tile-body > a { font-weight: 600; }
+.pillars .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.lineitem { border-width: 1px; }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0; }
+.steps li { border-top: 2px solid var(--line); padding: 1.1rem 1rem 0 0; position: relative; }
+.steps li:before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-blue); position: absolute; top: -6px; left: 0; }
+.stage { color: #215f99; display: block; font-size: .85rem; font-weight: 700; margin-bottom: .45rem; }
+.steps p { font-size: .96rem; color: var(--ink-muted); }
+.assessment { background: #eaf3fa; }
+.assessment ul { padding-left: 1.25rem; columns: 2; }
+.assessment li { margin-bottom: .5rem; break-inside: avoid; }
+.foot { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.panel { border-radius: 2px; }
+.panel details { margin-top: 1.3rem; }
+.legal { align-items: center; }
+@media(max-width: 950px) {
+  .steps { grid-template-columns: 1fr; margin-left: .35rem; }
+  .steps li { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 1rem 1.4rem; }
+  .steps li:before { top: .35rem; left: -6px; }
+  .pillars .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 760px) {
+  .home-hero { grid-template-columns: 1fr; }
+  .home-hero > picture { height: clamp(160px,42vw,300px); order: -1; }
+  .hero-copy { padding: 2rem 4.5% 2.5rem; }
+  .hero-copy h1 { font-size: clamp(2.25rem,7.9vw,3.4rem); }
+  .hero-copy .actions { margin-top: 1.3rem; }
+  .editorial .wrap { grid-template-columns: 1fr; gap: .4rem; }
+  .foot { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 520px) {
+  .home-hero { min-height: 0; }
+  .hero-copy .actions { gap: .45rem; }
+  .hero-copy .btn { padding-inline: .7rem; }
+  .pillars .grid { grid-template-columns: 1fr; }
+  .assessment ul { columns: 1; }
+}
+.method { margin: 1.2rem 0; }
+.method p { margin-top: .75rem; }
+#download-estimate { margin-top: 1rem; }
+.section-subtitle { display: block; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; margin-top: .6rem; color: var(--ink-muted); }
+.notice a { color: #164a7f; }

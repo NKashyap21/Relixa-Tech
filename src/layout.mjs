@@ -20,11 +20,12 @@ export const list = (items) =>
   "<ul>" + items.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
 export const menu = [
   ["Home", "/"],
+  ["About Us", "/about/"],
   ["Solutions", "/solutions/", services],
   ["Industries", "/industries/", industries],
   ["Technology", "/technology/"],
-  ["Smart Tools", "/smart-tools/", tools],
-  ["Insights", "/insights/"],
+  ["Operational Excellence", "/operational-excellence/"],
+  ["Resources", "/smart-tools/", [...tools, {path:"/insights/", title:"Logistics insights"}]],
   ["Contact Us", "/contact/"],
 ];
 const logo =
@@ -33,8 +34,13 @@ export const wa = link(
   "https://wa.me/919063759752",
   "WhatsApp · +91 90637 59752",
 );
-const header = `<a class="skip" href="#main">Skip to content</a><header><div class="navwrap">${link("/", logo)}<button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu" aria-label="Main navigation">${menu.map(([name, path, children]) => (children ? `<details><summary>${name}</summary><div>${link(path, "All " + name.toLowerCase())}${children.map((x) => link(x.path, x.title)).join("")}</div></details>` : link(path, name))).join("")}</nav>${quote()}</div></header>`;
-const footer = `<footer><div class="wrap foot"><div>${link("/", logo)}<p>Technology-enabled contract logistics for businesses in India.</p>${wa}</div><div><h2>Explore</h2>${menu.map(([n, p]) => link(p, n)).join("")}${link("/#about", "About us")}</div><div><h2>Solutions</h2>${services.map((x) => link(x.path, x.title)).join("")}</div></div><div class="wrap legal">© ${new Date().getFullYear()} Relixa Logistics ${link("/privacy/", "Privacy Policy")} ${link("/terms/", "Terms of Use")} ${link("/photos/credits.txt", "Photography credits")}</div></footer>`;
+const header = `<a class="skip" href="#main">Skip to content</a><header><div class="navwrap">${link("/", logo)}<button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu" aria-label="Main navigation">${menu.map(([name, path, children]) => (children ? `<details><summary>${name}</summary><div>${link(path, name === "Resources" ? "Smart logistics tools" : "All " + name.toLowerCase())}${children.map((x) => link(x.path, x.title)).join("")}</div></details>` : link(path, name))).join("")}</nav>${quote()}</div></header>`;
+export const contactLinks = `<address>${link("mailto:info@relixa.in", "info@relixa.in")}${link("tel:+919063759752", "+91 90637 59752")}${wa}</address>`;
+const footerColumn = (title, items) => `<div><h2>${title}</h2>${items.map(x => link(x.path, x.title)).join("")}</div>`;
+const footer = `<footer><div class="wrap foot"><div>${link("/", logo)}<p>Technology-enabled contract logistics for businesses in India.</p>${contactLinks}</div>
+  ${footerColumn("Solutions", services)}${footerColumn("Industries", industries)}
+  <div><h2>Resources</h2>${tools.map(t => link(t.path, t.title)).join("")}${link("/insights/", "Logistics insights")}${link("/assessment/", "Free logistics assessment")}${link("/careers/", "Careers")}${link("/about/", "About us")}</div></div>
+  <div class="wrap legal">© ${new Date().getFullYear()} Relixa Logistics ${link("/privacy/", "Privacy Policy")} ${link("/terms/", "Terms and Conditions")} ${link("/photos/credits.txt", "Photography credits")}</div></footer>`;
 export const origin = new URL(
   process.env.SITE_URL || "https://www.relixa.in",
 ).origin;
@@ -50,6 +56,9 @@ export function page(path, title, description, body, scripts = [], parent) {
     "/smart-tools/": "Warehouse Cost, Space and Staffing Calculators",
     "/technology/": "Warehouse and Transport Technology | Relixa Digital",
     "/contact/": "Request a Logistics Quote",
+    "/solutions/warehousing/": "Contract Warehousing and Warehouse Management Services",
+    "/solutions/workforce/": "Warehouse Manpower Services and Workforce Management",
+    "/industries/fmcg/": "FMCG Contract Logistics in India",
   };
   const subject = parent?.[0] === "Industries" ? title + " Logistics in India" : title;
   const name = (sectionTitles[path] || subject) + " | Relixa Logistics";

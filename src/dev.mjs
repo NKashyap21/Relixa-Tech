@@ -20,10 +20,6 @@ const server = http.createServer(async (req, res) => {
     const path = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
-    if (path === "/about" || path === "/about/") {
-      res.writeHead(308, { Location: "/#about" });
-      return res.end();
-    }
     if (
       ["/api/enquiry", "/api/notifications"].includes(path.replace(/\/$/, ""))
     ) {
@@ -38,7 +34,7 @@ const server = http.createServer(async (req, res) => {
       let raw = "";
       for await (const chunk of req) {
         raw += chunk;
-        if (Buffer.byteLength(raw) > 24000)
+        if (Buffer.byteLength(raw) > 2_825_000)
           return res.status(413).json({ error: "Too large." });
       }
       if (raw) {

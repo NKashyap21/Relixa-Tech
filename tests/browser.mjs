@@ -39,6 +39,9 @@ try {
       "/smart-tools/manpower-productivity/",
       "/smart-tools/warehouse-space/",
       "/contact/",
+      "/assessment/",
+      "/about/",
+      "/operational-excellence/",
     ];
   for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
@@ -140,6 +143,10 @@ try {
   await form.locator("[type=reset]").click();
   await form.locator("[name=people]").fill("10");
   assert.match(await page.locator("#results").innerText(), /2,20,000/);
+  await page.route("**/api/enquiry", async route => {
+    if (route.request().method() === "GET") return route.fulfill({json:{available:true, uploads:false}});
+    return route.continue();
+  });
   await page.locator(".transfer").click();
   await page.waitForURL("**/contact/**");
   await page.waitForLoadState("networkidle");
@@ -187,7 +194,7 @@ try {
   );
   assert.equal(await page.locator("#brief").count(), 0);
   await page.goto(base);
-  assert.equal(await page.locator(".hero + section h2").innerText(), "About Us");
+  assert.equal(await page.locator(".hero + section h2").innerText(), "Experience Meets Innovation");
   await page.goto(base + "/smart-tools/warehouse-space/");
   await page.locator("[name=lengthFt]").fill("2");
   assert.match(await page.locator("#results").innerText(), /Storage footprint \(sq\. ft\.\)\s*439\.52/);

@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "trailingSlash": true,
-  "redirects": [{ "source": "/about/:path*", "destination": "/#about", "permanent": true }],
+  "redirects": [{ "source": "/about/index.html", "destination": "/about/", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",

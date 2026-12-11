@@ -11,6 +11,7 @@ export const configured = () =>
   ].every((k) => process.env[k]);
 const validServices = new Set([
   ...services.map((s) => s.slug),
+  "assessment",
   "solution-design",
   "technology",
 ]);
@@ -29,13 +30,17 @@ export function validate(body) {
   )
     throw Error("Invalid enquiry.");
   const data = { service: body.service, consent: true };
+  if (body.intent && ["assessment", "consultation", "rfq"].includes(body.intent)) data.intent = body.intent;
+  if (data.service === "assessment" && (typeof body.assessmentArea !== "string" || !body.assessmentArea.trim() || body.assessmentArea.length > 160))
+    throw Error("Choose an assessment area.");
+  if (data.service === "assessment") data.assessmentArea = body.assessmentArea.trim();
   for (const [key, max, required] of [
     ["name", 100, true],
     ["company", 160, true],
     ["email", 254, true],
     ["mobile", 22, true],
     ["location", 120, true],
-    ["requirements", 5000, true],
+    ["requirements", 5000, data.service !== "assessment"],
     ["designation", 100],
     ["start", 10],
     ["source", 200],
@@ -55,7 +60,7 @@ export function validate(body) {
     !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/u.test(data.email) ||
     !/^\+?[\d ()-]+$/.test(data.mobile) ||
     !/^\d{7,15}$/.test(data.mobile.replace(/\D/g, "")) ||
-    data.requirements.length < 10
+    (data.service !== "assessment" && data.requirements.length < 10)
   )
     throw Error("Check the email, mobile number and project requirements.");
   if (

@@ -109,3 +109,21 @@ test("failure responses, idempotent delivery contract and notification protectio
   assert.equal(ok.body.reference, "RLX-" + customer.requestId);
   assert.deepEqual(sent.sort(), [customer.email, "info@relixa.in"]);
 });
+
+test("PDF quarantine intake and assessment validation", async (t) => {
+  const {validateRfq} = await import("../server/rfq.mjs");
+  const previous = process.env.ENABLE_PRIVATE_RFQ;
+  t.after(() => {
+    if (previous === undefined) delete process.env.ENABLE_PRIVATE_RFQ;
+    else process.env.ENABLE_PRIVATE_RFQ = previous;
+  });
+  const file = {name:"scope.pdf", base64:Buffer.from("%PDF-1.4\n%%EOF").toString("base64")};
+  delete process.env.ENABLE_PRIVATE_RFQ;
+  assert.throws(() => validateRfq(file));
+  process.env.ENABLE_PRIVATE_RFQ = "true";
+  assert.deepEqual(validateRfq(file), file);
+  for (const change of [{name:"scope.txt"}, {base64:"invalid"}, {base64:Buffer.from("plain text").toString("base64")}, {base64:"A".repeat(3000000)}])
+    assert.throws(() => validateRfq({...file, ...change}));
+  assert.throws(() => validate({...customer, service:"assessment", requirements:""}));
+  assert.equal(validate({...customer, service:"assessment", requirements:"", assessmentArea:"Inventory management"}).assessmentArea, "Inventory management");
+});

@@ -172,7 +172,7 @@ export const tools = [
   ],
   [
     "warehouse-space",
-    "Warehouse Space Estimator",
+    "Warehouse Space Calculator",
     "Size a storage footprint from pallets, stacking and floor utilisation.",
     "Request a Warehouse Layout Assessment",
     "warehousing",
@@ -186,16 +186,47 @@ export const tools = [
   path: "/smart-tools/" + slug + "/",
 }));
 export const models = [
-  "Fixed monthly cost",
-  "Cost per unit",
-  "Cost per order",
-  "Customised commercial models",
+  ["Cost-plus", "For changing volumes or a new operation. Review the actual resource costs and an agreed management fee together."],
+  ["Fixed monthly", "For predictable demand and reserved capacity. An agreed monthly charge makes budgeting simpler."],
+  ["Transaction-based", "For measurable activity such as cartons handled, units picked or orders dispatched. Charges follow the work completed."],
+  ["Productivity-linked", "For mature operations with a reliable baseline. Agree how to share gains while protecting quality and service levels."],
+  ["Hybrid", "For a stable base load with seasonal peaks. A fixed charge covers core resources and a variable charge covers additional activity."],
 ];
 export const process = [
-  "Understand customer requirements",
-  "Assess existing operations",
-  "Design customised solutions",
-  "Agree commercial model and KPIs",
-  "Mobilise resources and implement",
-  "Monitor, optimise and improve",
+  ["Discover", "Understand product profiles, transaction volumes, service needs and operational constraints."],
+  ["Design", "Develop warehouse layouts, staffing plans, process flows and equipment requirements."],
+  ["Commercialise", "Agree on cost drivers, commercial terms, service levels and performance measures."],
+  ["Mobilise", "Prepare infrastructure, deploy and train the team, and configure agreed systems."],
+  ["Execute", "Run the operation through defined processes, shift handovers and performance reviews."],
+  ["Optimise", "Use operating data to improve productivity, control costs and strengthen service."],
 ];
+export const pillars = [
+  ["Experienced Professionals", "Practical supply chain and contract logistics expertise."],
+  ["Leadership Accessibility", "Direct management involvement and clear accountability."],
+  ["Customised Solutions", "Operating plans built around your products, volumes and service requirements."],
+  ["Transparent Commercials", "Clear costing structures and flexible engagement models."],
+  ["Operational Discipline", "Documented processes, agreed KPIs and regular performance reviews."],
+  ["Technology-Enabled Operations", "Digital visibility into stock, workload and service exceptions."],
+  ["Agile Execution", "Responsive planning, mobilisation and implementation."],
+  ["Continuous Improvement", "A focus on productivity, service quality and cost optimisation."],
+];
+export const governance = [
+  ["Standard operating procedures", "Document receiving, storage and dispatch controls. Agree sign-off and train each shift on revisions."],
+  ["Daily operational governance", "Review yesterday’s exceptions, today’s volumes and handover responsibilities at the shift briefing."],
+  ["Manpower planning and productivity", "Translate the workload into skilled hours. Review actual output and rebalance tasks during the shift."],
+  ["Inventory accuracy", "Schedule cycle counts by movement and risk. Trace discrepancies to the transaction before adjusting stock."],
+  ["Quality management", "Define acceptance checks and isolate damaged goods. Assign corrective actions and check that they work."],
+  ["Health and safety", "Assess vehicle routes, handling tasks and site hazards before start-up. Make incident reporting part of the shift routine."],
+  ["Statutory compliance", "Agree site-specific obligations, responsible owners and evidence requirements before mobilisation."],
+  ["Customer performance reviews", "Review agreed measures with the customer and give each open action an owner and a due date."],
+  ["Continuous improvement", "Test changes on a limited process, compare service and cost with the baseline, then standardise what works."],
+  ["Business continuity planning", "Identify critical people, equipment and systems. Agree recovery priorities and rehearse alternative arrangements."],
+];
+export const sectorPlans = {
+  fmcg: ["Separate stock by lot and expiry. Apply first-expiry-first-out rules and reserve promotional stock against the launch calendar.", "Reconcile batch scans with stock records and flag short shelf life before allocation.", "Review shelf-life exceptions, cases picked per hour and retailer fill rate."],
+  "automobile-manufacturing": ["Sequence component kits by line requirement and set replenishment triggers for line-side bins. Track returnable containers separately.", "Link material issue scans and replenishment signals to part numbers and build schedules.", "Review shortages at line side, replenishment lead time and container turnaround."],
+  "e-commerce": ["Slot fast-moving items near packing stations, batch work against carrier cut-offs and grade returned items before restocking.", "Reconcile order, scan and return events against channel inventory where interfaces are available.", "Review pick accuracy, dispatch by cut-off and time to return saleable stock to inventory."],
+  "quick-commerce": ["Group fast picks by replenishment frequency and separate fragile, ambient and temperature-sensitive stock where required.", "Use short-interval demand and bin counts to prioritise replenishment and flag stock-outs.", "Review pick time, on-shelf availability and substitutions through peak windows."],
+  "consumer-durables": ["Plan floor positions around carton dimensions and stacking limits. Check packaging and serial numbers at each handover.", "Associate serial scans and condition records with dispatch and delivery events.", "Review damage at receipt and delivery, serial reconciliation and delivery-window adherence."],
+  "chemical-industrial": ["Review safety data sheets and permitted storage conditions before accepting a scope. Segregate incompatible materials and isolate damaged packs.", "Map approved storage locations to material and lot records, with exception holds for supervisor review.", "Review lot traceability, handling exceptions and release checks against agreed controls."],
+};

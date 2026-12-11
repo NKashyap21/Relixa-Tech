@@ -25,19 +25,20 @@ function draw() {
   ];
   const chart = (title, key, secondary, unit) =>
     `<figure><h3>${title}</h3><div class="bars" aria-hidden="true">${bins.map((x) => `<div><i style="height:${(x[key] / Math.max(...bins.flatMap((b) => [b[key], secondary ? b[secondary] : 0]))) * 100}%"></i>${secondary ? `<i style="height:${(x[secondary] / Math.max(...bins.flatMap((b) => [b[key], b[secondary]]))) * 100}%"></i>` : ""}</div>`).join("")}</div><figcaption>${bins.map((x) => x[key] + (secondary ? " / " + x[secondary] : "")).join(" · ")} ${unit}</figcaption></figure>`;
+  const compact = location.pathname === "/";
   root.querySelector("#dashboard-data").innerHTML =
     '<div class="metrics">' +
     kpis
       .map(([k, v]) => `<div class="metric">${k}<strong>${v}</strong></div>`)
       .join("") +
-    '</div><h3 class="chart-title">Six intervals across the selected period</h3><div class="split">' +
+    '</div>' + (compact ? '<details><summary>View trends and exception details</summary>' : '') + '<h3 class="chart-title">Six intervals across the selected period</h3><div class="split">' +
     chart("Throughput · planned / actual", "plan", "actual", "units") +
     chart("Inventory accuracy trend", "accuracy", null, "%") +
     chart("Manpower productivity", "rate", null, "units per hour") +
     chart("On-time dispatch", "dispatch", null, "%") +
     '</div><h3 class="chart-title">Exception management</h3><p>' +
     (n + 1) +
-    " dispatch cut-off reviews assigned to the transport planner. One stock variance awaits a supervisor recount.</p>";
+    " dispatch cut-off reviews assigned to the transport planner. One stock variance awaits a supervisor recount.</p>" + (compact ? "</details>" : "");
 }
 root.addEventListener("change", draw);
 draw();
